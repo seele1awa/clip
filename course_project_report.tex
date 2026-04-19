@@ -1,0 +1,328 @@
+\documentclass[12pt,a4paper]{ctexart}
+
+\usepackage[left=2.5cm,right=2.5cm,top=2.4cm,bottom=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{makecell}
+\usepackage{adjustbox}
+\usepackage{threeparttable}
+\usepackage{xurl}
+
+\setstretch{1.25}
+\setlength{\extrarowheight}{1.2pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+
+\title{\textbf{2025\textasciitilde2026春季学期《智能信息感知与识别》课程项目报告}}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\vspace{0.8cm}
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} X}
+\textbf{课题名称} & 基于CLIP的无训练日常物体模式识别与跨域评估 \\[0.65cm]
+\textbf{学生姓名} & \underline{\hspace{10.2cm}} \\[0.65cm]
+\textbf{学\hspace{1.1cm}号} & \underline{\hspace{10.2cm}} \\[0.65cm]
+\textbf{指导教师} & \underline{\hspace{10.2cm}} \\[0.65cm]
+\textbf{教师评语} &
+\parbox[t][4.2cm][t]{10.6cm}{
+\vspace{0.2cm}
+\noindent\rule{\linewidth}{0.4pt}
+\vspace{1.0cm}
+\noindent\rule{\linewidth}{0.4pt}
+\vspace{1.0cm}
+\noindent\rule{\linewidth}{0.4pt}
+} \\[0.55cm]
+\textbf{成绩} &
+\underline{\hspace{4.1cm}}
+\hspace{0.45cm}
+\textbf{教师签名：}\underline{\hspace{3.2cm}} \\[0.55cm]
+\textbf{提交日期} & \underline{\hspace{4.1cm}} \\
+\end{tabularx}
+\end{center}
+\newpage
+
+\section*{摘要}
+本项目以“无训练模式识别”为核心，基于 CLIP\cite{radford2021clip}实现日常物体零样本分类，并在课程项目规模下构建“主实验 + 补充实验”双层验证：主实验为 Office-Home\cite{venkateswara2017deep}，补充实验为 COCO 80 类裁剪子集\cite{lin2014coco}。系统不训练新分类器，仅通过文本提示词与图像语义对齐完成识别，同时输出准确性、校准性、跨域泛化与推理效率指标。结果显示：Office-Home（Real World）Top-1 为 97.98\%，Top-5 为 100.00\%；COCO Full（80 类）Top-1 为 74.35\%，Top-5 为 92.76\%。校准指标分别为 ECE 0.0234 与 0.0301，跨域 Domain Gap（Top-1）为 13.76\%。报告同时给出热力图、关键误差现象与工程可复现实验流程。
+
+\section{课题背景、任务与创新点}
+\subsection{研究背景}
+课程“智能信息感知与识别”强调模型在开放环境中的泛化与可解释评估。传统监督学习依赖标签和训练成本，不适合快速课程迭代；而视觉语言预训练模型可直接支持“给定类别文本即识别”的零样本范式\cite{radford2021clip}。
+
+\subsection{任务定义}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{主任务（分类）}：对输入图像（Office-Home 原图或 COCO 裁剪图）进行单标签零样本分类。
+\item \textbf{补充任务（展示）}：在系统中保留开放词汇检测 + 分割扩展接口（OWLv2 + SAM）\cite{minderer2024owlv2,kirillov2023sam}，用于课堂展示“识别 + 分割”的可扩展性。
+\item \textbf{评估目标}：构建覆盖准确率、校准、泛化与效率的指标闭环，而非只报告单一精度。
+\end{enumerate}
+
+\subsection{本项目创新点}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{无训练闭环}：不微调、不训练分类头，直接在真实数据上完成多维度评估。
+\item \textbf{双数据集互补}：Office-Home 侧重跨域泛化，COCO Full 侧重全量类别复杂度。
+\item \textbf{结果可解释化}：混淆矩阵采用“全局热力图 + 重点混淆子矩阵”展示，便于课堂讲解高频误判。
+\item \textbf{工程可复现}：配置、命令、输出路径统一，便于复核与复现实验。
+\end{enumerate}
+
+\section{数据集与实验数据构建}
+\subsection{Office-Home（主实验）}
+Office-Home 含 Art、Clipart、Product、Real World 四个域，原始为 65 类对象。项目主实验使用配置文件中的日常物体子集，并以 Real World 作为主报告域，同时统计四域结果并计算 Domain Gap。
+
+\subsection{COCO Full（补充实验）}
+COCO 原始标注为检测任务，单张图中含多目标。为与分类任务对齐，本项目基于 \texttt{instances\_val2017.json} 将目标框裁剪为单目标图像，构建 80 类分类子集并保留全部类别标签，最终样本数 3673。
+
+\subsection{配置文件与输入路径}
+\begin{itemize}[leftmargin=1.8em]
+\item Office-Home 配置：\texttt{configs/officehome\_config.json}
+\item COCO Full 配置：\texttt{configs/coco\_full\_config.json}
+\item 保留默认配置：\texttt{pattern\_config.json}
+\item 主结果输入：\texttt{datasets/OfficeHomeDataset/Real World}
+\item 补充结果输入：\texttt{datasets/coco\_full\_subset}
+\end{itemize}
+
+\section{方法与实现细节}
+\subsection{CLIP 零样本判别公式}
+给定图像 $x$ 与类别提示词集合 $\{t_i\}_{i=1}^{C}$，CLIP 编码后得到图像向量 $\mathbf{v}$ 和文本向量 $\mathbf{u}_i$，相似度与概率定义为：
+\begin{equation}
+s_i = \tau \cdot \frac{\mathbf{v}^{\top}\mathbf{u}_i}{\|\mathbf{v}\|_2 \|\mathbf{u}_i\|_2}, \qquad
+p_i = \frac{\exp(s_i)}{\sum_{j=1}^{C}\exp(s_j)}
+\end{equation}
+其中，$C$ 为类别总数，$\tau$ 为缩放系数（温度参数），$\mathbf{v}\in\mathbb{R}^{d}$ 为输入图像嵌入向量，$\mathbf{u}_i\in\mathbb{R}^{d}$ 为第 $i$ 个类别的文本嵌入向量，$s_i$ 为第 $i$ 类相似度分数，$p_i$ 为第 $i$ 类预测概率，$d$ 为嵌入维度。
+预测类别为 $\hat{y}=\arg\max_i p_i$，Top-$K$ 由概率排序得到。
+
+\subsection{提示词与推理流程}
+\begin{enumerate}[leftmargin=1.8em]
+\item 根据配置中的类别列表生成文本提示词（如“a photo of a \{class\}”）。
+\item 对图像和文本分别编码并做 L2 归一化。
+\item 计算余弦相似度并输出 Top-1、Top-5 与概率分布。
+\item 汇总样本级结果，统一计算准确率、校准、跨域和效率指标。
+\end{enumerate}
+
+\subsection{运行环境}
+\begin{itemize}[leftmargin=1.8em]
+\item 模型：\texttt{openai/clip-vit-base-patch32}
+\item 框架：PyTorch + Transformers
+\item 推理硬件：NVIDIA GeForce RTX 3060 Laptop GPU（CUDA）
+\item 核心评估脚本：\texttt{evaluate.py}
+\end{itemize}
+
+\section{评估指标体系}
+\subsection{分类指标}
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Top-1 / Top-5 Accuracy}：预测前 1/5 名是否包含真值标签。
+\item \textbf{Macro-F1}：对每个类别计算 F1 后再取平均，避免被头部类别主导：
+\begin{equation}
+F1_i=\frac{2P_iR_i}{P_i+R_i}, \qquad
+\text{Macro-F1}=\frac{1}{C}\sum_{i=1}^{C}F1_i
+\end{equation}
+其中，$P_i$ 为第 $i$ 类精确率（Precision），$R_i$ 为第 $i$ 类召回率（Recall），$F1_i$ 为第 $i$ 类 F1 值，$C$ 为类别总数，$\text{Macro-F1}$ 为所有类别 F1 的算术平均。
+\item \textbf{Balanced Accuracy}：各类别召回率的算术平均，衡量类别不平衡场景下的稳健性。
+\end{itemize}
+
+\subsection{校准指标}
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{ECE}（Expected Calibration Error）\cite{guo2017calibration}：
+\begin{equation}
+\mathrm{ECE}=\sum_{m=1}^{M}\frac{|B_m|}{n}\left|\mathrm{acc}(B_m)-\mathrm{conf}(B_m)\right|
+\end{equation}
+其中，$M$ 为置信度分箱数，$B_m$ 为第 $m$ 个置信度区间内样本集合，$|B_m|$ 为该区间样本数，$n$ 为总样本数，$\mathrm{acc}(B_m)$ 为该区间实际准确率，$\mathrm{conf}(B_m)$ 为该区间平均预测置信度。
+\item \textbf{Brier Score}\cite{brier1950verification}：概率预测与真实标签的均方误差。
+\item \textbf{NLL}：负对数似然，反映模型对错误高置信预测的惩罚。
+\end{itemize}
+
+\subsection{跨域与效率指标}
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Domain Gap（Top-1）}：
+\[
+\max_{d}\mathrm{Acc}_{d}-\min_{d}\mathrm{Acc}_{d}
+\]
+其中，$d$ 表示不同数据域（Art、Clipart、Product、Real World），$\mathrm{Acc}_{d}$ 表示域 $d$ 上的 Top-1 准确率；该指标越大，说明跨域性能波动越明显。
+\item \textbf{效率指标}：Mean/P95 延迟、吞吐率（img/s）、GPU 峰值显存。
+\end{itemize}
+
+\section{实验结果}
+\subsection{核心结果对比}
+\begin{table}[H]
+\centering
+\caption{主实验与补充实验核心指标}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+实验集 & 样本数 & Top-1(\%) & Top-5(\%) & Macro-F1(\%) & Balanced(\%) & ECE & Brier & NLL \\
+\midrule
+COCO Full（80 类） & 3673 & 74.35 & 92.76 & 72.99 & 74.31 & 0.0301 & 0.3647 & 0.9933 \\
+Office-Home（Real World） & 595 & 97.98 & 100.00 & 97.78 & 97.74 & 0.0234 & 0.0305 & 0.0597 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\normalsize
+\end{table}
+
+\subsection{推理性能}
+\begin{table}[H]
+\centering
+\caption{推理效率与资源占用}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrr}
+\toprule
+实验集 & Mean 延迟(ms) & P95 延迟(ms) & 吞吐(img/s) & GPU 峰值显存(MB) \\
+\midrule
+COCO Full（80 类） & 20.20 & 25.08 & 49.50 & 589.29 \\
+Office-Home（Real World） & 41.10 & 104.44 & 24.33 & 589.15 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\normalsize
+\end{table}
+
+\subsection{Office-Home 跨域泛化结果}
+\begin{table}[H]
+\centering
+\caption{Office-Home 各域指标（用于 Domain Gap 计算）}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrr}
+\toprule
+域 & 样本数 & Top-1(\%) & Top-5(\%) \\
+\midrule
+Art & 336 & 92.26 & 100.00 \\
+Clipart & 627 & 84.53 & 100.00 \\
+Product & 643 & 98.29 & 100.00 \\
+Real World & 595 & 97.98 & 100.00 \\
+\midrule
+Domain Gap（Top-1） & -- & \multicolumn{2}{r}{13.76\%（Best: Product；Worst: Clipart）} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\normalsize
+\end{table}
+
+\subsection{混淆矩阵可视化}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{outputs/officehome_real_world/confusion_matrix.png}
+\caption{Office-Home（Real World）混淆热力图}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{outputs/coco_full/confusion_matrix.png}
+\caption{COCO Full（80 类）混淆热力图（含重点混淆子矩阵）}
+\end{figure}
+
+\section{结果分析与讨论}
+\subsection{主实验与补充实验差异}
+Office-Home（Real World）Top-1 相比 COCO Full 提升 23.63 个百分点。原因主要包括：1）类别语义边界更清晰；2）图像背景干扰更弱；3）跨类视觉重叠较小。COCO 虽然 Top-1 明显下降，但 Top-5 仍达 92.76\%，说明模型在候选检索层仍保持较强语义匹配能力。
+
+\subsection{跨域泛化现象}
+四域结果显示 Clipart 显著低于 Product 与 Real World，说明 CLIP 在卡通/插画风格上存在明显域偏移。Domain Gap 为 13.76\%，与课堂中的“真实域到风格域迁移难度”结论一致。
+
+\subsection{校准与可靠性分析}
+两组实验 ECE 都低于 0.04，整体校准性较好。COCO 的 NLL（0.9933）显著高于 Office-Home（0.0597），表明在全量复杂类别下，错误样本常伴随较高置信输出，后续需引入拒识阈值和提示词集成策略降低高置信误判风险。
+
+\subsection{效率分析}
+COCO 单样本延迟更低（20.20 ms），吞吐更高（49.50 img/s），主要因输入为目标裁剪图且分辨率更统一；Office-Home 原图场景复杂，导致 P95 延迟升高到 104.44 ms。两组实验峰值显存均约 589 MB，说明部署资源需求稳定。
+
+\subsection{误差类型归纳}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{细粒度近邻混淆}：外观或功能相近类别在 COCO 中更易互相误判。
+\item \textbf{域风格偏移}：Clipart 中纹理与真实照片差异大，影响图文对齐稳定性。
+\item \textbf{上下文依赖误差}：目标裁剪不完整或背景信息缺失时，模型语义判断更不稳定。
+\end{enumerate}
+
+\section{局限性与后续工作}
+\subsection{当前局限性}
+\begin{enumerate}[leftmargin=1.8em]
+\item 仍依赖固定提示词模板，对文本描述质量较敏感。
+\item 当前评估以分类为主，分割模块更多用于演示，尚未做系统化定量评估。
+\item COCO 长尾类别样本仍相对不足，部分类别统计方差较大。
+\end{enumerate}
+
+\subsection{下一步改进}
+\begin{enumerate}[leftmargin=1.8em]
+\item 引入 Prompt Ensemble 与同义词扩展，提升细粒度类别分离能力。
+\item 增加“未知类拒识”策略（阈值 + 熵约束），提高系统安全性与可控性。
+\item 对开放词汇分割部分加入 mIoU/AP 等量化指标，形成完整“分类 + 分割”双任务评估报告。
+\end{enumerate}
+
+\section{结论}
+本项目在无额外训练条件下，完成了面向日常物体识别的 CLIP 课程方案。实验显示：CLIP 在受控类别与真实域场景中表现优异，在全量复杂类别下仍具较高 Top-5 检索能力。通过“准确率 + 校准 + 跨域 + 效率”四维评估，报告能够较完整地支撑课程要求，并为后续开放词汇识别与分割扩展提供了明确技术路径。
+
+\section*{附录A：复现实验命令}
+\begin{verbatim}
+python evaluate.py --config configs/coco_full_config.json ^
+  --input_dir datasets/coco_full_subset ^
+  --output_dir outputs/coco_full ^
+  --top_k 5 --ece_bins 15
+
+python evaluate.py --config configs/officehome_config.json ^
+  --input_dir "datasets/OfficeHomeDataset/Real World" ^
+  --output_dir outputs/officehome_real_world ^
+  --domain_root "datasets/OfficeHomeDataset"
+\end{verbatim}
+
+\section*{附录B：关键输出文件}
+\begin{itemize}[leftmargin=1.8em]
+\item \texttt{outputs/coco\_full/metrics.json}
+\item \texttt{outputs/coco\_full/confusion\_matrix.png}
+\item \texttt{outputs/officehome\_real\_world/metrics.json}
+\item \texttt{outputs/officehome\_real\_world/confusion\_matrix.png}
+\end{itemize}
+
+\newpage
+\begin{thebibliography}{99}
+\bibitem{radford2021clip}
+Radford A, Kim J W, Hallacy C, et al.
+Learning Transferable Visual Models From Natural Language Supervision.
+\emph{Proceedings of ICML}, 2021.
+
+\bibitem{lin2014coco}
+Lin T Y, Maire M, Belongie S, et al.
+Microsoft COCO: Common Objects in Context.
+\emph{Proceedings of ECCV}, 2014.
+
+\bibitem{venkateswara2017deep}
+Venkateswara H, Eusebio J, Chakraborty S, Panchanathan S.
+Deep Hashing Network for Unsupervised Domain Adaptation.
+\emph{Proceedings of CVPR}, 2017.
+
+\bibitem{guo2017calibration}
+Guo C, Pleiss G, Sun Y, Weinberger K Q.
+On Calibration of Modern Neural Networks.
+\emph{Proceedings of ICML}, 2017.
+
+\bibitem{brier1950verification}
+Brier G W.
+Verification of Forecasts Expressed in Terms of Probability.
+\emph{Monthly Weather Review}, 1950.
+
+\bibitem{kirillov2023sam}
+Kirillov A, Mintun E, Ravi N, et al.
+Segment Anything.
+\emph{Proceedings of ICCV}, 2023.
+
+\bibitem{minderer2024owlv2}
+Minderer M, Gritsenko A, Stone A, et al.
+Simple Open-Vocabulary Object Detection with Vision Transformers.
+\emph{International Journal of Computer Vision}, 2024.
+\end{thebibliography}
+
+\end{document}

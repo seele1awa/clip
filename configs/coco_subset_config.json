@@ -1,0 +1,93 @@
+{
+  "dataset_name": "COCO-subset",
+  "dataset_root_hint": "datasets/coco_subset",
+  "description": "Supplementary experiment config aligned to COCO category names and cropped subset folders.",
+  "classes": [
+    {
+      "name": "背包",
+      "folder_name": "backpack",
+      "coco_name": "backpack",
+      "aliases": ["Backpack"],
+      "prompt": "a photo of a backpack"
+    },
+    {
+      "name": "瓶子",
+      "folder_name": "bottle",
+      "coco_name": "bottle",
+      "aliases": ["Bottle"],
+      "prompt": "a photo of a bottle"
+    },
+    {
+      "name": "键盘",
+      "folder_name": "keyboard",
+      "coco_name": "keyboard",
+      "aliases": ["Keyboard"],
+      "prompt": "a photo of a computer keyboard"
+    },
+    {
+      "name": "笔记本电脑",
+      "folder_name": "laptop",
+      "coco_name": "laptop",
+      "aliases": ["Laptop"],
+      "prompt": "a photo of a laptop computer"
+    },
+    {
+      "name": "鼠标",
+      "folder_name": "mouse",
+      "coco_name": "mouse",
+      "aliases": ["Mouse"],
+      "prompt": "a photo of a computer mouse"
+    },
+    {
+      "name": "剪刀",
+      "folder_name": "scissors",
+      "coco_name": "scissors",
+      "aliases": ["Scissors"],
+      "prompt": "a photo of a pair of scissors"
+    },
+    {
+      "name": "牙刷",
+      "folder_name": "toothbrush",
+      "coco_name": "toothbrush",
+      "aliases": ["ToothBrush", "Toothbrush"],
+      "prompt": "a photo of a toothbrush"
+    },
+    {
+      "name": "勺子",
+      "folder_name": "spoon",
+      "coco_name": "spoon",
+      "aliases": ["Spoon"],
+      "prompt": "a photo of a spoon"
+    }
+  ],
+  "axes": [
+    {
+      "name": "便携性",
+      "positive_prompt": "a handheld portable everyday object",
+      "negative_prompt": "a desktop-use stationary object",
+      "high_text": "更接近便携、适合单手拿取",
+      "low_text": "更接近桌面或固定位置使用"
+    },
+    {
+      "name": "电子属性",
+      "positive_prompt": "an electronic device used in daily life",
+      "negative_prompt": "a non-electronic daily object",
+      "high_text": "更接近电子设备",
+      "low_text": "更接近非电子日用品"
+    },
+    {
+      "name": "材质刚性",
+      "positive_prompt": "a hard rigid object made of metal or plastic",
+      "negative_prompt": "a soft flexible object made of fabric",
+      "high_text": "更接近坚硬、刚性材质",
+      "low_text": "更接近柔软、可弯折材质"
+    },
+    {
+      "name": "功能倾向",
+      "positive_prompt": "a storage or container object",
+      "negative_prompt": "a tool, utensil, or input device",
+      "high_text": "更接近收纳或容纳功能",
+      "low_text": "更接近工具、餐具或输入设备"
+    }
+  ]
+}

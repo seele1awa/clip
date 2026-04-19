@@ -1,0 +1,757 @@
+{
+  "dataset_name": "COCO-full",
+  "dataset_root_hint": "datasets/coco_full_subset",
+  "description": "Full 80-class COCO config aligned to official category names.",
+  "classes": [
+    {
+      "name": "person",
+      "folder_name": "person",
+      "coco_name": "person",
+      "aliases": [
+        "Person"
+      ],
+      "prompt": "a photo of a person"
+    },
+    {
+      "name": "bicycle",
+      "folder_name": "bicycle",
+      "coco_name": "bicycle",
+      "aliases": [
+        "Bicycle"
+      ],
+      "prompt": "a photo of a bicycle"
+    },
+    {
+      "name": "car",
+      "folder_name": "car",
+      "coco_name": "car",
+      "aliases": [
+        "Car"
+      ],
+      "prompt": "a photo of a car"
+    },
+    {
+      "name": "motorcycle",
+      "folder_name": "motorcycle",
+      "coco_name": "motorcycle",
+      "aliases": [
+        "Motorcycle"
+      ],
+      "prompt": "a photo of a motorcycle"
+    },
+    {
+      "name": "airplane",
+      "folder_name": "airplane",
+      "coco_name": "airplane",
+      "aliases": [
+        "Airplane"
+      ],
+      "prompt": "a photo of a airplane"
+    },
+    {
+      "name": "bus",
+      "folder_name": "bus",
+      "coco_name": "bus",
+      "aliases": [
+        "Bus"
+      ],
+      "prompt": "a photo of a bus"
+    },
+    {
+      "name": "train",
+      "folder_name": "train",
+      "coco_name": "train",
+      "aliases": [
+        "Train"
+      ],
+      "prompt": "a photo of a train"
+    },
+    {
+      "name": "truck",
+      "folder_name": "truck",
+      "coco_name": "truck",
+      "aliases": [
+        "Truck"
+      ],
+      "prompt": "a photo of a truck"
+    },
+    {
+      "name": "boat",
+      "folder_name": "boat",
+      "coco_name": "boat",
+      "aliases": [
+        "Boat"
+      ],
+      "prompt": "a photo of a boat"
+    },
+    {
+      "name": "traffic light",
+      "folder_name": "traffic light",
+      "coco_name": "traffic light",
+      "aliases": [
+        "Traffic Light"
+      ],
+      "prompt": "a photo of a traffic light"
+    },
+    {
+      "name": "fire hydrant",
+      "folder_name": "fire hydrant",
+      "coco_name": "fire hydrant",
+      "aliases": [
+        "Fire Hydrant"
+      ],
+      "prompt": "a photo of a fire hydrant"
+    },
+    {
+      "name": "stop sign",
+      "folder_name": "stop sign",
+      "coco_name": "stop sign",
+      "aliases": [
+        "Stop Sign"
+      ],
+      "prompt": "a photo of a stop sign"
+    },
+    {
+      "name": "parking meter",
+      "folder_name": "parking meter",
+      "coco_name": "parking meter",
+      "aliases": [
+        "Parking Meter"
+      ],
+      "prompt": "a photo of a parking meter"
+    },
+    {
+      "name": "bench",
+      "folder_name": "bench",
+      "coco_name": "bench",
+      "aliases": [
+        "Bench"
+      ],
+      "prompt": "a photo of a bench"
+    },
+    {
+      "name": "bird",
+      "folder_name": "bird",
+      "coco_name": "bird",
+      "aliases": [
+        "Bird"
+      ],
+      "prompt": "a photo of a bird"
+    },
+    {
+      "name": "cat",
+      "folder_name": "cat",
+      "coco_name": "cat",
+      "aliases": [
+        "Cat"
+      ],
+      "prompt": "a photo of a cat"
+    },
+    {
+      "name": "dog",
+      "folder_name": "dog",
+      "coco_name": "dog",
+      "aliases": [
+        "Dog"
+      ],
+      "prompt": "a photo of a dog"
+    },
+    {
+      "name": "horse",
+      "folder_name": "horse",
+      "coco_name": "horse",
+      "aliases": [
+        "Horse"
+      ],
+      "prompt": "a photo of a horse"
+    },
+    {
+      "name": "sheep",
+      "folder_name": "sheep",
+      "coco_name": "sheep",
+      "aliases": [
+        "Sheep"
+      ],
+      "prompt": "a photo of a sheep"
+    },
+    {
+      "name": "cow",
+      "folder_name": "cow",
+      "coco_name": "cow",
+      "aliases": [
+        "Cow"
+      ],
+      "prompt": "a photo of a cow"
+    },
+    {
+      "name": "elephant",
+      "folder_name": "elephant",
+      "coco_name": "elephant",
+      "aliases": [
+        "Elephant"
+      ],
+      "prompt": "a photo of a elephant"
+    },
+    {
+      "name": "bear",
+      "folder_name": "bear",
+      "coco_name": "bear",
+      "aliases": [
+        "Bear"
+      ],
+      "prompt": "a photo of a bear"
+    },
+    {
+      "name": "zebra",
+      "folder_name": "zebra",
+      "coco_name": "zebra",
+      "aliases": [
+        "Zebra"
+      ],
+      "prompt": "a photo of a zebra"
+    },
+    {
+      "name": "giraffe",
+      "folder_name": "giraffe",
+      "coco_name": "giraffe",
+      "aliases": [
+        "Giraffe"
+      ],
+      "prompt": "a photo of a giraffe"
+    },
+    {
+      "name": "backpack",
+      "folder_name": "backpack",
+      "coco_name": "backpack",
+      "aliases": [
+        "Backpack"
+      ],
+      "prompt": "a photo of a backpack"
+    },
+    {
+      "name": "umbrella",
+      "folder_name": "umbrella",
+      "coco_name": "umbrella",
+      "aliases": [
+        "Umbrella"
+      ],
+      "prompt": "a photo of a umbrella"
+    },
+    {
+      "name": "handbag",
+      "folder_name": "handbag",
+      "coco_name": "handbag",
+      "aliases": [
+        "Handbag"
+      ],
+      "prompt": "a photo of a handbag"
+    },
+    {
+      "name": "tie",
+      "folder_name": "tie",
+      "coco_name": "tie",
+      "aliases": [
+        "Tie"
+      ],
+      "prompt": "a photo of a tie"
+    },
+    {
+      "name": "suitcase",
+      "folder_name": "suitcase",
+      "coco_name": "suitcase",
+      "aliases": [
+        "Suitcase"
+      ],
+      "prompt": "a photo of a suitcase"
+    },
+    {
+      "name": "frisbee",
+      "folder_name": "frisbee",
+      "coco_name": "frisbee",
+      "aliases": [
+        "Frisbee"
+      ],
+      "prompt": "a photo of a frisbee"
+    },
+    {
+      "name": "skis",
+      "folder_name": "skis",
+      "coco_name": "skis",
+      "aliases": [
+        "Skis"
+      ],
+      "prompt": "a photo of a skis"
+    },
+    {
+      "name": "snowboard",
+      "folder_name": "snowboard",
+      "coco_name": "snowboard",
+      "aliases": [
+        "Snowboard"
+      ],
+      "prompt": "a photo of a snowboard"
+    },
+    {
+      "name": "sports ball",
+      "folder_name": "sports ball",
+      "coco_name": "sports ball",
+      "aliases": [
+        "Sports Ball"
+      ],
+      "prompt": "a photo of a sports ball"
+    },
+    {
+      "name": "kite",
+      "folder_name": "kite",
+      "coco_name": "kite",
+      "aliases": [
+        "Kite"
+      ],
+      "prompt": "a photo of a kite"
+    },
+    {
+      "name": "baseball bat",
+      "folder_name": "baseball bat",
+      "coco_name": "baseball bat",
+      "aliases": [
+        "Baseball Bat"
+      ],
+      "prompt": "a photo of a baseball bat"
+    },
+    {
+      "name": "baseball glove",
+      "folder_name": "baseball glove",
+      "coco_name": "baseball glove",
+      "aliases": [
+        "Baseball Glove"
+      ],
+      "prompt": "a photo of a baseball glove"
+    },
+    {
+      "name": "skateboard",
+      "folder_name": "skateboard",
+      "coco_name": "skateboard",
+      "aliases": [
+        "Skateboard"
+      ],
+      "prompt": "a photo of a skateboard"
+    },
+    {
+      "name": "surfboard",
+      "folder_name": "surfboard",
+      "coco_name": "surfboard",
+      "aliases": [
+        "Surfboard"
+      ],
+      "prompt": "a photo of a surfboard"
+    },
+    {
+      "name": "tennis racket",
+      "folder_name": "tennis racket",
+      "coco_name": "tennis racket",
+      "aliases": [
+        "Tennis Racket"
+      ],
+      "prompt": "a photo of a tennis racket"
+    },
+    {
+      "name": "bottle",
+      "folder_name": "bottle",
+      "coco_name": "bottle",
+      "aliases": [
+        "Bottle"
+      ],
+      "prompt": "a photo of a bottle"
+    },
+    {
+      "name": "wine glass",
+      "folder_name": "wine glass",
+      "coco_name": "wine glass",
+      "aliases": [
+        "Wine Glass"
+      ],
+      "prompt": "a photo of a wine glass"
+    },
+    {
+      "name": "cup",
+      "folder_name": "cup",
+      "coco_name": "cup",
+      "aliases": [
+        "Cup"
+      ],
+      "prompt": "a photo of a cup"
+    },
+    {
+      "name": "fork",
+      "folder_name": "fork",
+      "coco_name": "fork",
+      "aliases": [
+        "Fork"
+      ],
+      "prompt": "a photo of a fork"
+    },
+    {
+      "name": "knife",
+      "folder_name": "knife",
+      "coco_name": "knife",
+      "aliases": [
+        "Knife"
+      ],
+      "prompt": "a photo of a knife"
+    },
+    {
+      "name": "spoon",
+      "folder_name": "spoon",
+      "coco_name": "spoon",
+      "aliases": [
+        "Spoon"
+      ],
+      "prompt": "a photo of a spoon"
+    },
+    {
+      "name": "bowl",
+      "folder_name": "bowl",
+      "coco_name": "bowl",
+      "aliases": [
+        "Bowl"
+      ],
+      "prompt": "a photo of a bowl"
+    },
+    {
+      "name": "banana",
+      "folder_name": "banana",
+      "coco_name": "banana",
+      "aliases": [
+        "Banana"
+      ],
+      "prompt": "a photo of a banana"
+    },
+    {
+      "name": "apple",
+      "folder_name": "apple",
+      "coco_name": "apple",
+      "aliases": [
+        "Apple"
+      ],
+      "prompt": "a photo of a apple"
+    },
+    {
+      "name": "sandwich",
+      "folder_name": "sandwich",
+      "coco_name": "sandwich",
+      "aliases": [
+        "Sandwich"
+      ],
+      "prompt": "a photo of a sandwich"
+    },
+    {
+      "name": "orange",
+      "folder_name": "orange",
+      "coco_name": "orange",
+      "aliases": [
+        "Orange"
+      ],
+      "prompt": "a photo of a orange"
+    },
+    {
+      "name": "broccoli",
+      "folder_name": "broccoli",
+      "coco_name": "broccoli",
+      "aliases": [
+        "Broccoli"
+      ],
+      "prompt": "a photo of a broccoli"
+    },
+    {
+      "name": "carrot",
+      "folder_name": "carrot",
+      "coco_name": "carrot",
+      "aliases": [
+        "Carrot"
+      ],
+      "prompt": "a photo of a carrot"
+    },
+    {
+      "name": "hot dog",
+      "folder_name": "hot dog",
+      "coco_name": "hot dog",
+      "aliases": [
+        "Hot Dog"
+      ],
+      "prompt": "a photo of a hot dog"
+    },
+    {
+      "name": "pizza",
+      "folder_name": "pizza",
+      "coco_name": "pizza",
+      "aliases": [
+        "Pizza"
+      ],
+      "prompt": "a photo of a pizza"
+    },
+    {
+      "name": "donut",
+      "folder_name": "donut",
+      "coco_name": "donut",
+      "aliases": [
+        "Donut"
+      ],
+      "prompt": "a photo of a donut"
+    },
+    {
+      "name": "cake",
+      "folder_name": "cake",
+      "coco_name": "cake",
+      "aliases": [
+        "Cake"
+      ],
+      "prompt": "a photo of a cake"
+    },
+    {
+      "name": "chair",
+      "folder_name": "chair",
+      "coco_name": "chair",
+      "aliases": [
+        "Chair"
+      ],
+      "prompt": "a photo of a chair"
+    },
+    {
+      "name": "couch",
+      "folder_name": "couch",
+      "coco_name": "couch",
+      "aliases": [
+        "Couch"
+      ],
+      "prompt": "a photo of a couch"
+    },
+    {
+      "name": "potted plant",
+      "folder_name": "potted plant",
+      "coco_name": "potted plant",
+      "aliases": [
+        "Potted Plant"
+      ],
+      "prompt": "a photo of a potted plant"
+    },
+    {
+      "name": "bed",
+      "folder_name": "bed",
+      "coco_name": "bed",
+      "aliases": [
+        "Bed"
+      ],
+      "prompt": "a photo of a bed"
+    },
+    {
+      "name": "dining table",
+      "folder_name": "dining table",
+      "coco_name": "dining table",
+      "aliases": [
+        "Dining Table"
+      ],
+      "prompt": "a photo of a dining table"
+    },
+    {
+      "name": "toilet",
+      "folder_name": "toilet",
+      "coco_name": "toilet",
+      "aliases": [
+        "Toilet"
+      ],
+      "prompt": "a photo of a toilet"
+    },
+    {
+      "name": "tv",
+      "folder_name": "tv",
+      "coco_name": "tv",
+      "aliases": [
+        "Tv"
+      ],
+      "prompt": "a photo of a tv"
+    },
+    {
+      "name": "laptop",
+      "folder_name": "laptop",
+      "coco_name": "laptop",
+      "aliases": [
+        "Laptop"
+      ],
+      "prompt": "a photo of a laptop"
+    },
+    {
+      "name": "mouse",
+      "folder_name": "mouse",
+      "coco_name": "mouse",
+      "aliases": [
+        "Mouse"
+      ],
+      "prompt": "a photo of a mouse"
+    },
+    {
+      "name": "remote",
+      "folder_name": "remote",
+      "coco_name": "remote",
+      "aliases": [
+        "Remote"
+      ],
+      "prompt": "a photo of a remote"
+    },
+    {
+      "name": "keyboard",
+      "folder_name": "keyboard",
+      "coco_name": "keyboard",
+      "aliases": [
+        "Keyboard"
+      ],
+      "prompt": "a photo of a keyboard"
+    },
+    {
+      "name": "cell phone",
+      "folder_name": "cell phone",
+      "coco_name": "cell phone",
+      "aliases": [
+        "Cell Phone"
+      ],
+      "prompt": "a photo of a cell phone"
+    },
+    {
+      "name": "microwave",
+      "folder_name": "microwave",
+      "coco_name": "microwave",
+      "aliases": [
+        "Microwave"
+      ],
+      "prompt": "a photo of a microwave"
+    },
+    {
+      "name": "oven",
+      "folder_name": "oven",
+      "coco_name": "oven",
+      "aliases": [
+        "Oven"
+      ],
+      "prompt": "a photo of a oven"
+    },
+    {
+      "name": "toaster",
+      "folder_name": "toaster",
+      "coco_name": "toaster",
+      "aliases": [
+        "Toaster"
+      ],
+      "prompt": "a photo of a toaster"
+    },
+    {
+      "name": "sink",
+      "folder_name": "sink",
+      "coco_name": "sink",
+      "aliases": [
+        "Sink"
+      ],
+      "prompt": "a photo of a sink"
+    },
+    {
+      "name": "refrigerator",
+      "folder_name": "refrigerator",
+      "coco_name": "refrigerator",
+      "aliases": [
+        "Refrigerator"
+      ],
+      "prompt": "a photo of a refrigerator"
+    },
+    {
+      "name": "book",
+      "folder_name": "book",
+      "coco_name": "book",
+      "aliases": [
+        "Book"
+      ],
+      "prompt": "a photo of a book"
+    },
+    {
+      "name": "clock",
+      "folder_name": "clock",
+      "coco_name": "clock",
+      "aliases": [
+        "Clock"
+      ],
+      "prompt": "a photo of a clock"
+    },
+    {
+      "name": "vase",
+      "folder_name": "vase",
+      "coco_name": "vase",
+      "aliases": [
+        "Vase"
+      ],
+      "prompt": "a photo of a vase"
+    },
+    {
+      "name": "scissors",
+      "folder_name": "scissors",
+      "coco_name": "scissors",
+      "aliases": [
+        "Scissors"
+      ],
+      "prompt": "a photo of a scissors"
+    },
+    {
+      "name": "teddy bear",
+      "folder_name": "teddy bear",
+      "coco_name": "teddy bear",
+      "aliases": [
+        "Teddy Bear"
+      ],
+      "prompt": "a photo of a teddy bear"
+    },
+    {
+      "name": "hair drier",
+      "folder_name": "hair drier",
+      "coco_name": "hair drier",
+      "aliases": [
+        "Hair Drier"
+      ],
+      "prompt": "a photo of a hair drier"
+    },
+    {
+      "name": "toothbrush",
+      "folder_name": "toothbrush",
+      "coco_name": "toothbrush",
+      "aliases": [
+        "Toothbrush"
+      ],
+      "prompt": "a photo of a toothbrush"
+    }
+  ],
+  "axes": [
+    {
+      "name": "生物属性",
+      "positive_prompt": "a living human or animal",
+      "negative_prompt": "a man-made object or infrastructure",
+      "high_text": "更接近生物体，如人或动物",
+      "low_text": "更接近人工物体或设施"
+    },
+    {
+      "name": "场景倾向",
+      "positive_prompt": "an indoor household or office object",
+      "negative_prompt": "an outdoor traffic or street object",
+      "high_text": "更接近室内家居或办公场景",
+      "low_text": "更接近室外街景或交通场景"
+    },
+    {
+      "name": "尺度倾向",
+      "positive_prompt": "a small handheld object",
+      "negative_prompt": "a large object or scene-scale object",
+      "high_text": "更接近小型、可手持物体",
+      "low_text": "更接近大型或场景级物体"
+    },
+    {
+      "name": "功能倾向",
+      "positive_prompt": "a tool, container, or usable object",
+      "negative_prompt": "a decorative, natural, or background object",
+      "high_text": "更接近工具、容器或可操作物体",
+      "low_text": "更接近装饰性、自然物或背景设施"
+    }
+  ]
+}
